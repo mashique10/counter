@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tally Counter</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .counter-box {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        width: 320px;
+    }
+
+    .title {
+        color: #fff;
+        font-size: 28px;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+    }
+
+    .count {
+        font-size: 64px;
+        color: #fff;
+        margin: 20px 0;
+        transition: transform 0.1s ease;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    button {
+        border: none;
+        border-radius: 12px;
+        padding: 15px 25px;
+        font-size: 20px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .plus {
+        background: #00ffcc;
+        color: #000;
+        font-size: 26px;
+    }
+
+    .plus:hover {
+        transform: scale(1.1);
+    }
+
+    .reset {
+        background: #ff4d4d;
+        color: #fff;
+    }
+
+    .reset:hover {
+        transform: scale(1.1);
+    }
+
+    .hint {
+        color: #eee;
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="counter-box">
+    <div class="title">COUNTER</div>
+    <div class="count" id="count">0</div>
+
+    <div class="buttons">
+        <button class="plus" onclick="increase()">+</button>
+        <button class="reset" onclick="resetCount()">Reset</button>
+    </div>
+
+    <div class="hint">Press <b>Space Bar</b> to increase</div>
+</div>
+
+<script>
+    let count = 0;
+    const countDisplay = document.getElementById("count");
+
+    function increase() {
+        count++;
+        countDisplay.textContent = count;
+        countDisplay.style.transform = "scale(1.2)";
+        setTimeout(() => {
+            countDisplay.style.transform = "scale(1)";
+        }, 100);
+    }
+
+    function resetCount() {
+        count = 0;
+        countDisplay.textContent = count;
+    }
+    
+
+    document.addEventListener("keydown", function(event) {
+        if (event.code === "Space") {
+            event.preventDefault();
+            increase();
+        }
+    });
+</script>
+
+</body>
+</html>
